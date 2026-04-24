@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Indian Heaven Restaurant - Experience authentic Indian flavours in the heart of Matale, Sri Lanka. The best Indian food for family dining.">
+    <meta name="keywords" content="best Indian restaurant in Matale, Indian food Sri Lanka, authentic Indian cuisine, Matale restaurant, Indian Heaven, Biryani Matale">
+    <meta name="author" content="Indian Heaven Restaurant">
+    <title>Indian Heaven Restaurant | Matale, Sri Lanka</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #800000; /* Deep Red/Maroon */
+            --primary-light: #a52a2a;
+            --accent-color: #D4AF37; /* Gold */
+            --accent-light: #f4cf57;
+            --text-dark: #2c2c2c;
+            --text-light: #f9f9f9;
+            --bg-cream: #FDFBF7;
+            --bg-white: #ffffff;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background-color: rgba(44, 10, 10, 0.95); /* Dark overlay */
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--primary-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/seed/indianfoodfeast/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- About Section --- */
+        #about {
+            background-color: var(--bg-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img img {
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* --- Menu Section --- */
+        #menu {
+            background-color: var(--bg-cream);
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--bg-white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        .menu-price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .menu-desc {
+            font-size: 0.95rem;
+            color: #666;
+            flex-grow: 1;
+        }
+
+        /* --- Gallery Section --- */
+        #gallery {
+            background-color: var(--bg-white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Reviews Section --- */
+        #reviews {
+            background: linear-gradient(rgba(128, 0, 0, 0.9), rgba(128, 0, 0, 0.9)), url('https://picsum.photos/seed/spices/1920/600');
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--text-light);
+        }
+
+        #reviews .section-title {
+            color: var(--accent-color);
+        }
+
+        #reviews .section-title::after {
+            background-color: var(--text-light);
+        }
+
+        .reviews-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .review-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 350px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .stars {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        /* --- Reservation / Contact --- */
+        #reservation {
+            background-color: var(--bg-cream);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .form-box, .info-box {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Lato', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            background-color: #eee;
+            margin-top: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/seed/mapmatale/600/300?grayscale');
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .map-placeholder a {
+            background: var(--accent-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: var(--primary-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: var(--accent-color);
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-info p {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- Floating WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20b857;
+        }
+
+        /* --- Toast Notification --- */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--bg-white);
+            color: var(--primary-color);
+            padding: 15px 25px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(200%);
+            transition: transform 0.5s ease;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                background-color: rgba(128, 0, 0, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-utensils"></i> Indian Heaven
+            </a>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#menu" onclick="closeMenu()">Menu</a></li>
+                <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+                <li><a href="#reservation" class="btn btn-primary" onclick="closeMenu()">Book Table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home">
+        <div class="container hero-content fade-in">
+            <h1>Indian Heaven</h1>
+            <p class="hero-tagline">“Experience Authentic Indian Flavours in the Heart of Matale”</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="#reservation" class="btn btn-outline">Reserve Table</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Us -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <div class="section-title">Our Story</div>
+                    <h2>A Taste of India in Sri Lanka</h2>
+                    <p>Located in the cultural city of Matale, Indian Heaven Restaurant brings the vibrant spices and rich culinary traditions of India to your table. Our journey began with a passion for authentic family recipes passed down through generations.</p>
+                    <p>We believe that food is not just about eating; it's an experience. That's why we use only the freshest locally sourced ingredients blended with premium Indian spices to create dishes that are both healthy and flavorful. Whether it's a family dinner or a romantic evening, we provide a warm, elegant setting for every occasion.</p>
+                    <img src="https://picsum.photos/seed/chef/200/100" alt="Signature" style="opacity: 0.6; margin-top: 20px;">
+                </div>
+                <div class="about-img fade-in">
+                    <img src="https://picsum.photos/seed/indianrestaurantinterior/600/400" alt="Restaurant Ambiance">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in">
+                <div class="section-title">Our Menu</div>
+                <h2>Culinary Masterpieces</h2>
+                <p style="margin-bottom: 40px; color: #666;">Prepared with love, served with pride.</p>
+            </div>
+
+            <!-- Starters -->
+            <div class="menu-category fade-in">
+                <h3 class="category-title"><i class="fa-solid fa-pepper-hot" style="color: var(--accent-color);"></i> Starters</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Samosa</span>
+                            <span class="menu-price">Rs. 350</span>
+                        </div>
+                        <div class="menu-desc">Crispy pastry filled with spiced potatoes and peas.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Chicken 65</span>
+                            <span class="menu-price">Rs. 850</span>
+                        </div>
+                        <div class="menu-desc">Deep-fried spicy chicken bites, a classic South Indian starter.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Onion Bhaji</span>
+                            <span class="menu-price">Rs. 400</span>
+                        </div>
+                        <div class="menu-desc">Fritters made from spiced onion batter.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Courses -->
+            <div class="menu-category fade-in">
+                <h3 class="category-title"><i class="fa-solid fa-bowl-food" style="color: var(--accent-color);"></i> Main Courses</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Butter Chicken</span>
+                            <span class="menu-price">Rs. 1450</span>
+                        </div>
+                        <div class="menu-desc">Tender chicken cooked in a rich, creamy tomato gravy.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Lamb Rogan Josh</span>
+                            <span class="menu-price">Rs. 1600</span>
+                        </div>
+                        <div class="menu-desc">Aromatic lamb curry cooked with Kashmiri spices.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Palak Paneer</span>
+                            <span class="menu-price">Rs. 1100</span>
+                        </div>
+                        <div class="menu-desc">Cottage cheese cubes in a smooth spinach gravy.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biryani & Breads -->
+            <div class="menu-category fade-in">
+                <h3 class="category-title"><i class="fa-solid fa-bread-slice" style="color: var(--accent-color);"></i> Biryani & Breads</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Chicken Biryani</span>
+                            <span class="menu-price">Rs. 1300</span>
+                        </div>
+                        <div class="menu-desc">Basmati rice cooked with marinated chicken and saffron.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Garlic Naan</span>
+                            <span class="menu-price">Rs. 350</span>
+                        </div>
+                        <div class="menu-desc">Soft leavened bread topped with minced garlic and butter.</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-header">
+                            <span class="menu-title">Cheese Naan</span>
+                            <span class="menu-price">Rs. 450</span>
+                        </div>
+                        <div class="menu-desc">Hot naan bread stuffed with melted cheese.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 30px;">
+                <a href="#reservation" class="btn btn-primary">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in">
+                <div class="section-title">Gallery</div>
+                <h2>Feast Your Eyes</h2>
+            </div>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item"><img src="https://picsum.photos/seed/biryanidish/400/300" alt="Chicken Biryani"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/seed/curryred/400/300" alt="Spicy Curry"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/seed/naanbread/400/300" alt="Naan Bread"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/seed/indianthali/400/300" alt="Thali Platter"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/seed/restaurantpeople/400/300" alt="Dining Ambiance"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/seed/sweetsindian/400/300" alt="Desserts"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/seed/masalatea/400/300" alt="Chai"></div>
+                <div class="gallery-item"><img src="https://picsum.photos/seed/tandoori/400/300" alt="Tandoori"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in">
+                <div class="section-title">Testimonials</div>
+                <h2>What Our Guests Say</h2>
+                <p style="margin-bottom: 40px; color: #eee;">Rated 4.7/5 Stars on Google</p>
+            </div>
+            <div class="reviews-container fade-in">
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"The best Butter Chicken I've ever had in Sri Lanka! The spices are authentic and the service is top-notch. A must-visit in Matale."</p>
+                    <p class="reviewer-name">- Sarah J.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"Family-friendly atmosphere and generous portions. The Garlic Naan is incredible. We will definitely be coming back."</p>
+                    <p class="reviewer-name">- Ranil Perera</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Authentic flavors that remind me of my trip to Mumbai. The ambiance is elegant and warm. Highly recommended for dinner."</p>
+                    <p class="reviewer-name">- Emily Watson</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation & Contact Section -->
+    <section id="reservation" class="section-padding">
+        <div class="container">
+            <div class="text-center fade-in" style="margin-bottom: 50px;">
+                <div class="section-title">Visit Us Today</div>
+                <h2>Book a Table or Get in Touch</h2>
+            </div>
+            
+            <div class="contact-wrapper fade-in">
+                <!-- Reservation Form -->
+                <div class="form-box">
+                    <h3 style="margin-bottom: 20px;">Online Reservation</h3>
+                    <form id="bookingForm" onsubmit="handleReservation(event)">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="07X XXXXXXX">
+                        </div>
+                        <div style="display: flex; gap: 20px;">
+                            <div class="form-group" style="flex: 1;">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="time">Time</label>
+                                <input type="time" id="time" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests">
+                                <option value="2">2 People</option>
+                                <option value="4">4 People</option>
+                                <option value="6">6 People</option>
+                                <option value="8+">8+ People</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Reservation</button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="info-box">
+                    <h3 style="margin-bottom: 20px;">Contact Info</h3>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt info-icon"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>12/1/1 Nagolla Rd, Matale, Sri Lanka</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt info-icon"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+94 66 222 3333</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-clock info-icon"></i>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Open Daily – Closes at 11 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Placeholder -->
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <a href="https://maps.google.com/?q=Indian+Heaven+Restaurant+Matale" target="_blank">
+                                <i class="fas fa-map"></i> Open Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="footer-info">
+                <h3 style="color: var(--accent-color); font-family: 'Playfair Display', serif; margin-bottom: 15px;">Indian Heaven</h3>
+                <p>Authentic Indian Flavours in Matale</p>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Indian Heaven Restaurant. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/94700000000" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Reservation Request Sent Successfully!</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Toggle icon
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        function closeMenu() {
+            navLinks.classList.remove('active');
+            hamburger.querySelector('i').classList.remove('fa-times');
+            hamburger.querySelector('i').classList.add('fa-bars');
+        }
+
+        // Sticky Navbar Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form Handling (No Alert)
+        function handleReservation(event) {
+            event.preventDefault();
+            
+            // Get values (In a real app, send these to backend)
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            
+            // Show Toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Set Today's Date as Min for Date Picker
+        document.getElementById('date').min = new Date().toISOString().split("T")[0];
+    </script>
+</body>
+</html>
